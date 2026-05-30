@@ -1,0 +1,549 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b4b;
+  --saffron:#ff6a00;
+  --saffron2:#ff8c38;
+  --gold:#ffc107;
+  --gold2:#ffe082;
+  --green:#1a6b2e;
+  --offwhite:#f8f7f3;
+
+  /* Missing variables - fixed */
+  --color-text-primary:#1a1a2e;
+  --color-text-secondary:#5a5a7a;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f1f0ec;
+  --color-border-tertiary:#e2e0d8;
+  --font-sans:'Noto Sans Devanagari','Baloo 2',sans-serif;
+}
+
+.site{font-family:'Noto Sans Devanagari','Baloo 2',var(--font-sans);background:var(--offwhite);overflow-x:hidden}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-15deg) scale(0.8)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+
+.topbar{background:var(--saffron);color:white;text-align:center;padding:9px 16px;font-size:13px;font-weight:500;animation:fadeIn 0.4s ease}
+.topbar strong{background:var(--navy);color:var(--gold);padding:2px 10px;border-radius:20px;margin:0 6px;font-size:12px}
+
+.nav{background:var(--navy);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;animation:fadeIn 0.5s ease}
+.nav-brand .brand-main{font-size:17px;font-weight:700;color:var(--gold);line-height:1.1}
+.nav-brand .brand-sub{font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.3px}
+.nav-pill{background:var(--saffron);color:white;font-size:12px;font-weight:600;padding:7px 16px;border-radius:20px;cursor:pointer;border:none;animation:pulse 2.5s ease infinite;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+
+.hero{background:var(--navy);padding:3.5rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,193,7,0.05)}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:260px;height:260px;border-radius:50%;border:30px solid rgba(255,106,0,0.06)}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(255,193,7,0.12);border:1px solid rgba(255,193,7,0.3);border-radius:20px;padding:5px 16px;font-size:12px;color:var(--gold);margin-bottom:1.25rem;animation:fadeUp 0.6s 0.1s ease both}
+.hero h1{font-size:28px;font-weight:700;color:white;line-height:1.3;margin-bottom:0.75rem;animation:fadeUp 0.7s 0.2s ease both}
+.hero h1 .gold{color:var(--gold)}
+.hero h1 .saffron{color:var(--saffron2)}
+.hero-tagline{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.8;max-width:480px;margin:0 auto 1.5rem;animation:fadeUp 0.7s 0.3s ease both}
+.hero-tagline em{color:var(--gold2);font-style:normal;font-weight:600}
+
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;animation:fadeUp 0.7s 0.4s ease both}
+.cta-primary{background:var(--saffron);color:white;border:none;border-radius:24px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none}
+.cta-secondary{background:transparent;color:var(--gold);border:1px solid rgba(255,193,7,0.4);border-radius:24px;padding:12px 24px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
+
+.stats-row{display:flex;justify-content:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;max-width:500px;margin:0 auto;overflow:hidden;animation:fadeUp 0.7s 0.5s ease both}
+.stat-item{flex:1;padding:14px 8px;text-align:center;border-right:1px solid rgba(255,255,255,0.08)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:20px;font-weight:700;color:var(--gold);display:block}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.5)}
+
+.batch-ticker{background:var(--saffron);padding:11px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:white;font-weight:500;flex-wrap:wrap}
+.ticker-badge{background:var(--navy);color:var(--gold);padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.ticker-dot{width:8px;height:8px;background:#4cff72;border-radius:50%;animation:pulse 1.2s ease infinite;flex-shrink:0}
+
+.section{padding:2.5rem 1.25rem}
+.section-label{font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--saffron);text-align:center;margin-bottom:6px;text-transform:uppercase}
+.section-title{font-size:21px;font-weight:700;color:var(--color-text-primary);text-align:center;margin-bottom:6px}
+.section-sub{font-size:13px;color:var(--color-text-secondary);text-align:center;margin-bottom:2rem;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.why-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:16px;padding:1.25rem 1rem;text-align:center;transition:transform 0.2s ease}
+.why-card:hover{transform:translateY(-3px)}
+.why-icon-wrap{width:48px;height:48px;background:#fff3e0;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.why-icon-wrap i{font-size:22px;color:var(--saffron)}
+.why-ttl{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:5px}
+.why-dsc{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+
+.courses-bg{background:var(--navy);padding:2.5rem 1.25rem}
+.courses-bg .section-label{color:var(--gold)}
+.courses-bg .section-title{color:white}
+.courses-bg .section-sub{color:rgba(255,255,255,0.5)}
+
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.course-card{background:var(--color-background-primary);border-radius:20px;overflow:hidden;border:0.5px solid var(--color-border-tertiary);animation:fadeUp 0.6s ease both}
+.course-head{padding:1.75rem 1.5rem 1.25rem;position:relative;overflow:hidden}
+.course-head.gs{background:#0d1b4b}
+.course-head.maths{background:#1a3d1e}
+.course-head::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.course-tag-pill{display:inline-block;font-size:11px;font-weight:500;padding:3px 12px;border-radius:20px;margin-bottom:10px}
+.gs .course-tag-pill{background:rgba(255,193,7,0.15);color:#ffe082}
+.maths .course-tag-pill{background:rgba(100,220,100,0.15);color:#a5d6a7}
+.course-name{font-size:20px;font-weight:700;color:white;margin-bottom:4px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.price-main{font-size:32px;font-weight:800;color:var(--gold)}
+.price-old{font-size:15px;color:rgba(255,255,255,0.35);text-decoration:line-through}
+.validity-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(76,255,114,0.12);border:1px solid rgba(76,255,114,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:#69f0ae;margin-top:10px}
+
+.course-body{padding:1.25rem 1.5rem}
+.topics-list{list-style:none;margin-bottom:1rem}
+.topic-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);animation:slideIn 0.4s ease both}
+.topic-row:last-child{border-bottom:none}
+.topic-left{display:flex;align-items:center;gap:8px}
+.topic-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.gs-dot{background:#1a237e}
+.maths-dot{background:#1b5e20}
+.topic-name{font-size:13px;color:var(--color-text-primary);font-weight:500}
+.topic-count{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;white-space:nowrap}
+.gs .topic-count{background:#e8eaf6;color:#1a237e}
+.maths .topic-count{background:#e8f5e9;color:#1b5e20}
+
+.includes-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25rem}
+.incl-chip{display:flex;align-items:center;gap:5px;background:var(--color-background-secondary);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--color-text-secondary)}
+.incl-chip i{font-size:14px;color:var(--saffron)}
+
+.btn-enroll{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;font-size:14px;font-weight:600;border:none;cursor:pointer;text-decoration:none;transition:transform 0.15s ease}
+.btn-enroll:hover{transform:scale(1.02)}
+.btn-enroll.gs-btn{background:var(--navy);color:var(--gold)}
+.btn-enroll.maths-btn{background:var(--green);color:#c8e6c9}
+
+.demo-section{background:var(--offwhite);padding:2.5rem 1.25rem}
+.demo-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:1.5rem}
+.dtab{padding:9px 22px;border-radius:22px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all 0.2s}
+.dtab.active-gs{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.dtab.active-maths{background:var(--green);color:#c8e6c9;border-color:var(--green)}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.vcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform 0.2s ease}
+.vcard:hover{transform:translateY(-3px)}
+.vthumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+.vthumb.gs-thumb{background:#0d1b4b}
+.vthumb.maths-thumb{background:#1a3d1e}
+.vthumb-label{position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.6);color:white;font-size:11px;padding:3px 8px;border-radius:6px}
+.vthumb-dur{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.9);font-size:11px;padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:4px}
+.play-ring{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;animation:floatY 3s ease infinite;transition:all 0.2s}
+.vcard:hover .play-ring{background:rgba(255,255,255,0.25);border-color:white}
+.play-ring i{font-size:20px;color:white;margin-left:3px}
+.vinfo{padding:10px 14px}
+.vtitle{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px}
+.vmeta{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:center;gap:6px}
+.demo-note{text-align:center;font-size:12px;color:var(--color-text-secondary);margin-top:1rem;padding:10px;background:var(--color-background-secondary);border-radius:10px;border:0.5px dashed var(--color-border-tertiary)}
+.vpanel{display:none}
+.vpanel.vactive{display:block;animation:fadeIn 0.3s ease}
+
+.steps-section{padding:2.5rem 1.25rem;background:var(--color-background-primary)}
+.steps-list{display:flex;flex-direction:column;gap:0;max-width:520px;margin:0 auto}
+.step-item{display:flex;gap:1rem;position:relative;padding-bottom:1.5rem}
+.step-item:last-child{padding-bottom:0}
+.step-left{display:flex;flex-direction:column;align-items:center}
+.step-num-circle{width:40px;height:40px;background:var(--navy);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;animation:spinIn 0.5s ease both}
+.step-line{width:2px;flex:1;background:var(--color-border-tertiary);margin:4px 0;min-height:24px}
+.step-item:last-child .step-line{display:none}
+.step-content{padding-top:8px}
+.step-ttl{font-size:15px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px}
+.step-dsc{font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.step-chip{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#e8eaf6;color:#1a237e;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:500}
+
+.faq-section{padding:2.5rem 1.25rem;background:var(--offwhite)}
+.faq-list{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;overflow:hidden}
+.faq-q{padding:14px 16px;font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.faq-q i{font-size:16px;color:var(--color-text-secondary);transition:transform 0.2s;flex-shrink:0}
+.faq-a{display:none;padding:0 16px 14px;font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.faq-item.open .faq-a{display:block;animation:fadeIn 0.25s ease}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+
+.footer-dark{background:var(--navy);padding:2.5rem 1.25rem 1.5rem;text-align:center}
+.footer-brand{font-size:20px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.footer-tag{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:1.5rem}
+.footer-tg{display:inline-flex;align-items:center;gap:8px;background:var(--saffron);color:white;padding:10px 22px;border-radius:24px;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:1.5rem}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem}
+.footer-links a{font-size:13px;color:var(--gold);text-decoration:none}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.25);margin-top:1rem}
+</style>
+
+<h2 class="sr-only"></h2>
+
+<div class="site">
+
+<div class="topbar">
+  <i class="ti ti-flame" aria-hidden="true"></i>
+  अगला बैच शुरू हो रहा है
+  <strong>5 जून 2025</strong>
+  — अभी जुड़ो, सीटें सीमित हैं!
+</div>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="brand-main">प्रभावती पाठशाला</div>
+    <div class="brand-sub">सरकारी नौकरी की तैयारी</div>
+  </div>
+  <a class="nav-pill" href="https://t.me/SNbyPP" target="_blank">
+    <i class="ti ti-brand-telegram" aria-hidden="true"></i> अभी जुड़ें
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">
+    <i class="ti ti-medal" aria-hidden="true"></i>
+    केवल हिंदी माध्यम के छात्रों के लिए
+  </div>
+  <h1>सरकारी नौकरी की <span class="gold">तैयारी</span><br>अब <span class="saffron">सीधी</span> और <span class="gold">सस्ती</span> है</h1>
+  <div style="text-align:center;margin:0 auto 1.5rem;animation:fadeUp 0.7s 0.3s ease both">
+  <div style="font-size:11px;letter-spacing:3px;color:rgba(255,193,7,0.5);font-weight:600;text-transform:uppercase;margin-bottom:10px">जिनके लिए बना है ये कोर्स</div>
+  <div style="position:relative;display:inline-block;margin-bottom:4px">
+    <span style="font-size:100px;font-weight:800;color:transparent;-webkit-text-stroke:2px rgba(255,193,7,0.15);letter-spacing:12px;line-height:1;display:block">SSC</span>
+    <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:78px;font-weight:800;color:#ffc107;letter-spacing:10px">SSC</span>
+  </div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:1px;margin-bottom:16px">Staff Selection Commission</div>
+  <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:16px">
+    <span style="height:1px;width:60px;background:rgba(255,193,7,0.2);display:inline-block"></span>
+    <span style="width:5px;height:5px;border-radius:50%;background:rgba(255,193,7,0.4);display:inline-block"></span>
+    <span style="height:1px;width:60px;background:rgba(255,193,7,0.2);display:inline-block"></span>
+  </div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px">
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,193,7,0.25);border-radius:12px;padding:8px 18px;text-align:center">
+      <span style="font-size:15px;font-weight:700;color:#ffd54f;letter-spacing:1.5px;display:block">CGL</span>
+      <span style="font-size:10px;color:rgba(255,193,7,0.45)">Combined Graduate Level</span>
+    </div>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,193,7,0.25);border-radius:12px;padding:8px 18px;text-align:center">
+      <span style="font-size:15px;font-weight:700;color:#ffd54f;letter-spacing:1.5px;display:block">CHSL</span>
+      <span style="font-size:10px;color:rgba(255,193,7,0.45)">Higher Secondary Level</span>
+    </div>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,193,7,0.25);border-radius:12px;padding:8px 18px;text-align:center">
+      <span style="font-size:15px;font-weight:700;color:#ffd54f;letter-spacing:1.5px;display:block">CPO</span>
+      <span style="font-size:10px;color:rgba(255,193,7,0.45)">Central Police Org.</span>
+    </div>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,193,7,0.25);border-radius:12px;padding:8px 18px;text-align:center">
+      <span style="font-size:15px;font-weight:700;color:#ffd54f;letter-spacing:1.5px;display:block">MTS</span>
+      <span style="font-size:10px;color:rgba(255,193,7,0.45)">Multi Tasking Staff</span>
+    </div>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,193,7,0.25);border-radius:12px;padding:8px 18px;text-align:center">
+      <span style="font-size:15px;font-weight:700;color:#ffd54f;letter-spacing:1.5px;display:block">GD</span>
+      <span style="font-size:10px;color:rgba(255,193,7,0.45)">Constable GD</span>
+    </div>
+  </div>
+</div>
+  <div class="hero-ctas">
+    <a class="cta-primary" href="#" onclick="document.getElementById('courses-sec').scrollIntoView({behavior:'smooth'});return false">
+      <i class="ti ti-rocket" aria-hidden="true"></i> कोर्स देखो
+    </a>
+    <a class="cta-secondary" href="#" onclick="document.getElementById('demo-sec').scrollIntoView({behavior:'smooth'});return false">
+      <i class="ti ti-player-play" aria-hidden="true"></i> फ्री डेमो देखो
+    </a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item"><span class="stat-num">₹111</span><span class="stat-lbl">जीएस कोर्स</span></div>
+    <div class="stat-item"><span class="stat-num">₹121</span><span class="stat-lbl">मैथ्स कोर्स</span></div>
+    <div class="stat-item"><span class="stat-num">140+</span><span class="stat-lbl">वीडियो</span></div>
+    <div class="stat-item"><span class="stat-num">2 साल</span><span class="stat-lbl">वैलिडिटी</span></div>
+  </div>
+</section>
+
+<div class="batch-ticker">
+  <span class="ticker-dot"></span>
+  लाइव बैच
+  <span class="ticker-badge">5 जून 2025 से शुरू</span>
+  &nbsp;|&nbsp;
+  <i class="ti ti-clock" aria-hidden="true" style="font-size:14px"></i>
+  अभी तक का सबसे सस्ता — ऑफर सीमित समय के लिए
+</div>
+
+<section class="section" style="background:var(--color-background-primary)">
+  <div class="section-label">क्यों यहाँ जुड़ें</div>
+  <div class="section-title">बड़ी कोचिंग से क्या अलग है यहाँ?</div>
+  <div class="section-sub">सीधी सोच — केंद्रित अध्ययन, बिना नौटंकी के</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon-wrap"><i class="ti ti-currency-rupee" aria-hidden="true"></i></div>
+      <div class="why-ttl">सबसे सस्ती फीस</div>
+      <div class="why-dsc">₹111 में जो मिलेगा,अन्य कोचिंग में ₹10,000+ लगेंगे</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap"><i class="ti ti-language" aria-hidden="true"></i></div>
+      <div class="why-ttl">100% हिंदी में</div>
+      <div class="why-dsc">अपनी भाषा में सीखो — अंग्रेजी का कोई दबाव नहीं</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap"><i class="ti ti-calendar-check" aria-hidden="true"></i></div>
+      <div class="why-ttl">2 साल वैलिडिटी</div>
+      <div class="why-dsc">एक बार लो, 2 साल तक कभी भी देखो — कोई जल्दी नहीं</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap"><i class="ti ti-brand-telegram" aria-hidden="true"></i></div>
+      <div class="why-ttl">टेलीग्राम पर</div>
+      <div class="why-dsc">प्राइवेट चैनल — अपने फोन में हमेशा साथ</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+      <div class="why-ttl">पीडीएफ फ्री</div>
+      <div class="why-dsc">हर टॉपिक के क्विक रिवीजन नोट्स शामिल</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap"><i class="ti ti-target" aria-hidden="true"></i></div>
+      <div class="why-ttl">PYQ फोकस</div>
+      <div class="why-dsc">सिर्फ वही पढ़ो जो परीक्षा में आता है — समय बर्बाद नहीं</div>
+    </div>
+  </div>
+</section>
+
+<section class="courses-bg" id="courses-sec">
+  <div class="section-label">कोर्स</div>
+  <div class="section-title" style="color:white">अपना कोर्स चुनो</div>
+  <div class="section-sub">दोनों कोर्स 2 साल की वैलिडिटी के साथ — एक बार लो, निश्चिंत रहो</div>
+  <div class="course-grid">
+
+    <div class="course-card gs">
+      <div class="course-head gs">
+        <span class="course-tag-pill">सामान्य अध्ययन</span>
+        <div class="course-name">GS फुल कोर्स</div>
+        <div class="price-row">
+          <span class="price-main">₹111</span>
+          <span class="price-old">₹999</span>
+        </div>
+        <div class="validity-badge">
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          2 साल वैलिडिटी — कभी भी देखो
+        </div>
+      </div>
+      <div class="course-body">
+        <ul class="topics-list">
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">इतिहास</span></span><span class="topic-count gs">30 वीडियो · 30 मिनट</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">भूगोल</span></span><span class="topic-count gs">26 वीडियो · 30 मिनट</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">राजव्यवस्था</span></span><span class="topic-count gs">19 वीडियो · 30 मिनट</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">अर्थव्यवस्था</span></span><span class="topic-count gs">17 वीडियो · 30 मिनट</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">विज्ञान (भौतिकी+रसायन+जीव)</span></span><span class="topic-count gs">23 वीडियो · 60 मिनट</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">स्टैटिक GK</span></span><span class="topic-count gs">12 वीडियो · 90 मिनट</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot gs-dot"></span><span class="topic-name">PYQ मैराथन — हर विषय</span></span><span class="topic-count gs">शामिल</span></li>
+        </ul>
+        <div class="includes-row">
+          <span class="incl-chip"><i class="ti ti-checks" aria-hidden="true"></i>20 सेट × 25 बेस्ट PYQ</span>
+          <span class="incl-chip"><i class="ti ti-checks" aria-hidden="true"></i>10 सेट × 25 एक्सपेक्टेड प्रश्न</span>
+          <span class="incl-chip"><i class="ti ti-file-text" aria-hidden="true"></i>क्विक रिवीजन PDF</span>
+        </div>
+        <a class="btn-enroll gs-btn" href="https://t.me/SNbyPP?text=Hello%2C%20myself%20......%0A%0AMujhe%20GS%20Course%20(%E2%82%B9111)%20kharidna%20hai.%0A%0AKripya%20payment%20details%20batayein." target="_blank">
+          <i class="ti ti-brand-telegram" aria-hidden="true"></i> GS कोर्स लेना है — ₹111
+        </a>
+      </div>
+    </div>
+
+    <div class="course-card maths">
+      <div class="course-head maths">
+        <span class="course-tag-pill">गणित</span>
+        <div class="course-name">Maths फुल कोर्स</div>
+        <div class="price-row">
+          <span class="price-main">₹121</span>
+          <span class="price-old">₹999</span>
+        </div>
+        <div class="validity-badge">
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          2 साल वैलिडिटी — कभी भी देखो
+        </div>
+      </div>
+      <div class="course-body">
+        <ul class="topics-list">
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot maths-dot"></span><span class="topic-name">टॉप 100 PYQ — हर अध्याय</span></span><span class="topic-count maths">3200+ प्रश्न</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot maths-dot"></span><span class="topic-name">अध्यायवार सेशन</span></span><span class="topic-count maths">120 मिनट प्रति अध्याय</span></li>
+          <li class="topic-row"><span class="topic-left"><span class="topic-dot maths-dot"></span><span class="topic-name">एक्सपेक्टेड + PYQ सेट</span></span><span class="topic-count maths">30 सेट · 20 मिनट</span></li>
+        </ul>
+        <div class="includes-row">
+          <span class="incl-chip"><i class="ti ti-checks" aria-hidden="true"></i>30 प्रैक्टिस सेट</span>
+          <span class="incl-chip"><i class="ti ti-file-text" aria-hidden="true"></i>क्विक रिवीजन PDF</span>
+          <span class="incl-chip"><i class="ti ti-calculator" aria-hidden="true"></i>शॉर्टकट ट्रिक्स</span>
+        </div>
+        <a class="btn-enroll maths-btn" href="https://t.me/SNbyPP?text=Hello%2C%20myself%20......%0A%0AMujhe%20Maths%20Course%20(%E2%82%B9121)%20kharidna%20hai.%0A%0AKripya%20payment%20details%20batayein." target="_blank">
+          <i class="ti ti-brand-telegram" aria-hidden="true"></i> Maths कोर्स लेना है — ₹121
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="demo-section" id="demo-sec">
+  <div class="section-label">फ्री डेमो</div>
+  <div class="section-title">पहले देखो, फिर तय करो</div>
+  <div class="section-sub">कोई दबाव नहीं — अपनी आँखों से क्वालिटी चेक करो</div>
+  <div class="demo-tabs">
+    <button class="dtab active-gs" id="tab-gs" onclick="switchDemo('gs')">
+      <i class="ti ti-books" aria-hidden="true"></i> सामान्य अध्ययन
+    </button>
+    <button class="dtab" id="tab-maths" onclick="switchDemo('maths')">
+      <i class="ti ti-math" aria-hidden="true"></i> गणित
+    </button>
+  </div>
+
+  <div class="vpanel vactive" id="vp-gs">
+    <div class="vgrid">
+      <div class="vcard" onclick="alert('यहाँ GS डेमो वीडियो 1 का YouTube लिंक लगेगा')">
+        <div class="vthumb gs-thumb">
+          <span class="vthumb-label">इतिहास — डेमो</span>
+          <div class="play-ring"><i class="ti ti-player-play" aria-hidden="true"></i></div>
+          <span class="vthumb-dur"><i class="ti ti-clock" aria-hidden="true"></i> 30 मिनट</span>
+        </div>
+        <div class="vinfo">
+          <div class="vtitle">इतिहास कक्षा 1 — प्राचीन भारत</div>
+          <div class="vmeta"><i class="ti ti-language" aria-hidden="true"></i> हिंदी माध्यम &nbsp;·&nbsp; <i class="ti ti-free-rights" aria-hidden="true"></i> फ्री</div>
+        </div>
+      </div>
+      <div class="vcard" onclick="alert('यहाँ GS डेमो वीडियो 2 का YouTube लिंक लगेगा')">
+        <div class="vthumb gs-thumb">
+          <span class="vthumb-label">राजव्यवस्था — डेमो</span>
+          <div class="play-ring"><i class="ti ti-player-play" aria-hidden="true"></i></div>
+          <span class="vthumb-dur"><i class="ti ti-clock" aria-hidden="true"></i> 30 मिनट</span>
+        </div>
+        <div class="vinfo">
+          <div class="vtitle">राजव्यवस्था कक्षा 1 — संविधान की बेसिक्स</div>
+          <div class="vmeta"><i class="ti ti-language" aria-hidden="true"></i> हिंदी माध्यम &nbsp;·&nbsp; <i class="ti ti-free-rights" aria-hidden="true"></i> फ्री</div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      ये डेमो वीडियो आपके YouTube चैनल के लिंक से बदल दिए जाएंगे
+    </div>
+  </div>
+
+  <div class="vpanel" id="vp-maths">
+    <div class="vgrid">
+      <div class="vcard" onclick="alert('यहाँ Maths डेमो वीडियो 1 का YouTube लिंक लगेगा')">
+        <div class="vthumb maths-thumb">
+          <span class="vthumb-label">गणित — डेमो</span>
+          <div class="play-ring"><i class="ti ti-player-play" aria-hidden="true"></i></div>
+          <span class="vthumb-dur"><i class="ti ti-clock" aria-hidden="true"></i> 120 मिनट</span>
+        </div>
+        <div class="vinfo">
+          <div class="vtitle">संख्या पद्धति — टॉप PYQ प्रश्न</div>
+          <div class="vmeta"><i class="ti ti-language" aria-hidden="true"></i> हिंदी माध्यम &nbsp;·&nbsp; <i class="ti ti-free-rights" aria-hidden="true"></i> फ्री</div>
+        </div>
+      </div>
+      <div class="vcard" onclick="alert('यहाँ Maths डेमो वीडियो 2 का YouTube लिंक लगेगा')">
+        <div class="vthumb maths-thumb">
+          <span class="vthumb-label">गणित — डेमो</span>
+          <div class="play-ring"><i class="ti ti-player-play" aria-hidden="true"></i></div>
+          <span class="vthumb-dur"><i class="ti ti-clock" aria-hidden="true"></i> 20 मिनट</span>
+        </div>
+        <div class="vinfo">
+          <div class="vtitle">एक्सपेक्टेड सेट 1 — प्रैक्टिस सेशन</div>
+          <div class="vmeta"><i class="ti ti-language" aria-hidden="true"></i> हिंदी माध्यम &nbsp;·&nbsp; <i class="ti ti-free-rights" aria-hidden="true"></i> फ्री</div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+     
+    </div>
+  </div>
+</section>
+
+<section class="steps-section">
+  <div class="section-label">जुड़ना है?</div>
+  <div class="section-title">3 आसान कदम</div>
+  <div class="section-sub">5 मिनट में हो जाएगा — कोई झंझट नहीं</div>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-num-circle">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-ttl">कोर्स चुनो</div>
+        <div class="step-dsc">GS (₹111), Maths (₹121), या दोनों साथ — आपकी मर्जी</div>
+        <span class="step-chip"><i class="ti ti-mouse" aria-hidden="true"></i> नीचे "खरीदना है" बटन दबाओ</span>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-num-circle">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-ttl">टेलीग्राम पर मैसेज करो</div>
+        <div class="step-dsc">बटन दबाते ही @SNbyPP पर पहले से भरा मैसेज खुलेगा — बस अपना नाम लिखो और भेजो</div>
+        <span class="step-chip"><i class="ti ti-brand-telegram" aria-hidden="true"></i> @SNbyPP</span>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-num-circle">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-ttl">UPI पेमेंट करो, चैनल जॉइन करो</div>
+        <div class="step-dsc">पेमेंट के तुरंत बाद प्राइवेट टेलीग्राम चैनल का लिंक मिलेगा — 2 साल तक एक्सेस</div>
+        <span class="step-chip" style="background:#e8f5e9;color:#1b5e20"><i class="ti ti-check" aria-hidden="true"></i> हो गया! पढ़ाई शुरू</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="section-label">सवाल-जवाब</div>
+  <div class="section-title">अक्सर पूछे जाने वाले सवाल</div>
+  <div class="section-sub">कुछ और पूछना हो तो टेलीग्राम पर आओ</div>
+  <div class="faq-list">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">कोर्स कितने दिनों तक valid है? <i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">दोनों कोर्स की वैलिडिटी 2 साल (24 महीने) है। एक बार जॉइन करो, 2 साल तक कभी भी, कहीं भी देखो — कोई जल्दी नहीं।</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">कोर्स कैसे मिलेगा — ऐप या वेबसाइट? <i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">टेलीग्राम प्राइवेट चैनल के ज़रिए मिलेगा। पेमेंट के बाद सीधे चैनल लिंक शेयर होगा। सब कुछ अपने फोन में — अलग ऐप डाउनलोड करने की ज़रूरत नहीं।</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">क्या दोनों कोर्स एक साथ ले सकते हैं? <i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">बिल्कुल! GS + Maths दोनों साथ ले सकते हो। टेलीग्राम पर मैसेज में दोनों का नाम लिख देना — ₹111 + ₹121 = ₹232 कुल में दोनों।</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">ये कोर्स कौन सी परीक्षाओं के लिए हैं? <i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">SSC CGL, CHSL, MTS, Railway RRB, UP Police, UPSI, लेखपाल, और बाकी राज्य स्तरीय प्रतियोगी परीक्षाओं के लिए। जहाँ भी GS और Maths का पेपर होता है।</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">पेमेंट नहीं हुआ — क्या करूँ? <i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">सीधे @SNbyPP पर टेलीग्राम मैसेज करो — पेमेंट स्क्रीनशॉट भेजो, तुरंत resolve हो जाएगा।</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-dark">
+  <div class="footer-brand">प्रभावती पाठशाला</div>
+  <div class="footer-tag">सरकारी नौकरी तैयारी · हिंदी माध्यम · 2025</div>
+  <a class="footer-tg" href="https://t.me/SNbyPP" target="_blank">
+    <i class="ti ti-brand-telegram" aria-hidden="true"></i> @SNbyPP पर जुड़ो
+  </a>
+  <div class="footer-links">
+    <a href="https://t.me/SNbyPP?text=Hello%2C%20myself%20......%0AMujhe%20GS%20Course%20(%E2%82%B9111)%20kharidna%20hai." target="_blank">GS कोर्स — ₹111</a>
+    <a href="https://t.me/SNbyPP?text=Hello%2C%20myself%20......%0AMujhe%20Maths%20Course%20(%E2%82%B9121)%20kharidna%20hai." target="_blank">Maths कोर्स — ₹121</a>
+  </div>
+  <div class="footer-copy">© 2026 प्रभावती पाठशाला। सर्वाधिकार सुरक्षित।</div>
+</footer>
+
+</div>
+
+<script>
+function switchDemo(type){
+  document.getElementById('vp-gs').classList.remove('vactive');
+  document.getElementById('vp-maths').classList.remove('vactive');
+  document.getElementById('tab-gs').className='dtab';
+  document.getElementById('tab-maths').className='dtab';
+  document.getElementById('vp-'+type).classList.add('vactive');
+  if(type==='gs') document.getElementById('tab-gs').className='dtab active-gs';
+  else document.getElementById('tab-maths').className='dtab active-maths';
+}
+function toggleFaq(el){
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+</script>
